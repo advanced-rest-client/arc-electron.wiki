@@ -99,3 +99,27 @@ XML path supports attr(ATTRIBUTE NAME) function that returns the value of the at
 ```
 path = 'people.person.0.name.attr(first)' // george
 ```
+## Defining the action
+
+When `path` is set you can define two actions to perform on the data. You can either permanently `Store variable` in application internal database or `Assign variable` temporarily until you restart the application.
+
+Last item is to define variable name that will be updated with the value.
+
+# Conditions
+
+You can add a condition to the action so the action will be executed if all conditions are meet.
+
+To add a condition to the action click on `Add condition` button. Source, Type and Path to data works the same way as in Action editor.
+
+After you define source of the data then choose operator to be used to compare the data. It can be one of: 
+- equal
+- not-equal
+- greater-than
+- greater-than-equal
+- less-than
+- less-than-equal
+- contains
+
+Contains can operate on strings, whole headers object (contains "content-type") and on JSON objects (contains "property").
+
+Last field to set up is `Condition value` which is used to compare the data.
