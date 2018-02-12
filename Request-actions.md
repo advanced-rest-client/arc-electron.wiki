@@ -6,6 +6,9 @@ This help page is to describe in details how to use request actions and conditio
 
 # Request action
 
+[[https://github.com/advanced-rest-client/arc-electron/blob/master/docs/images/request-actions-editor.png|alt=Advanced rest client actions]]
+
+
 ## Defining source of the data
 
 First thing to do to configure request action is to tell the application where to look for the data.
@@ -102,6 +105,8 @@ When `path` is set you can define two actions to perform on the data. You can ei
 Last item is to define variable name that will be updated with the value.
 
 # Conditions
+
+[[https://github.com/advanced-rest-client/arc-electron/blob/master/docs/images/request-condition-editor.png|alt=Advanced rest client condition for action]]
 
 You can add a condition to the action so the action will be executed if all conditions are meet.
 
