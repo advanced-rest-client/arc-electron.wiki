@@ -69,7 +69,9 @@ Inherits from `Request`. A request that is stored in a project or saved without 
   "type": "saved",
   "name": "My request",
   "description": "My description",
-  "projects": ["e8a8a416-7c1c-4856-b5f2-80be62bef3c9"]
+  "projects": ["e8a8a416-7c1c-4856-b5f2-80be62bef3c9"],
+  "requestActions": ["RequestAction"],
+  "responseActions": ["ResponseAction"]
 }
 ```
 
@@ -119,6 +121,49 @@ Required properties: `name`, `kind`.
 - **updated**, **created** - Timestamps of updated and created time.
 - **requests** - List of requests keys that belongs to this project
 - **order** - Position of the project. Default to 0.
+
+## RequestAction
+
+An action to be taken before the request occur. Currently only variables setup is possible.
+
+```json
+{
+  "variables": [{
+    "variable": "AnypointToken",
+    "action": "store-variable",
+    "value": "unused",
+    "enabled": true
+  }]
+}
+
+- **variables.variable** - Name of the variable to update
+- **variables.action** - `store-variable` to save value in the datastor or `assign-variable` to store variable in memory only. In memory always override stored values.
+- **variables.value** - New value
+- **variables.enabled** - Whether or not the action is enabled
+
+## ResponseAction
+
+Describes an action to be performed after the request.
+
+```json
+{
+  "source": "response.url.hash.access_token",
+  "action": "store-variable",
+  "destination": "AnypointToken",
+  "enabled": true,
+  "conditions": [{
+    "source": "response.status",
+    "operator": "equal",
+    "condition": "200",
+    "enabled": true
+  }]
+}
+```
+
+- **source** - See https://github.com/advanced-rest-client/arc-electron/wiki/Request-actions#defining-source-of-the-data
+- **action** - `store-variable` to save value in the datastor or `assign-variable` to store variable in memory only. In memory always override stored values.
+- **destination** - Name of the variable to update
+- **enabled** - Whether or not the action is enabled
 
 ## UrlHistory
 
