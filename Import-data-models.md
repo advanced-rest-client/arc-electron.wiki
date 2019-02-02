@@ -135,6 +135,7 @@ An action to be taken before the request occur. Currently only variables setup i
     "enabled": true
   }]
 }
+```
 
 - **variables.variable** - Name of the variable to update
 - **variables.action** - `store-variable` to save value in the datastor or `assign-variable` to store variable in memory only. In memory always override stored values.
