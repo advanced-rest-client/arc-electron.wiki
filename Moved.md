@@ -1,0 +1,1 @@
+The documentation for Advanced REST Client has been moved to https://docs.advancedrestclient.com/
